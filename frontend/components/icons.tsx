@@ -1,6 +1,5 @@
-// Shared icon set — stroke, currentColor, 24px grid. Ported from the
-// Claude Design prototype (icons.jsx). Each icon takes an optional pixel
-// `size` (else it inherits via CSS) and `sw` stroke-width.
+// Shared icon set: stroke, currentColor, 24px grid. Each icon takes an
+// optional pixel `size` (else it inherits via CSS) and `sw` stroke-width.
 import type { ReactNode } from "react";
 
 export interface IconProps {
