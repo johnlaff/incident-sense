@@ -21,7 +21,7 @@ jobs:
       - name: Remove the Claude Code footer from the description
         run: |
           gh api "$PULL" > pr.json
-          jq '{title, body: ((.body // "") | gsub("(^|\\n)([ \\t\\r]*\\n)*([ \\t]*-{3,}[ \\t\\r]*\\n([ \\t\\r]*\\n)*)?[ \\t]*[_*]*(🤖[ \\t]*)?generated (by|with) (\\[claude code\\]\\([^)\\n]*\\)|claude code)[_*.]*[ \\t\\r]*(?=\\n|$)"; ""; "i"))}' pr.json > clean.json
+          jq '{title, body: ((.body // "") | gsub("(^|\\n)([ \\t\\r]*\\n)*([ \\t]*-{3,}[ \\t\\r]*\\n([ \\t\\r]*\\n)*)?(https://claude\\.ai/code/session_\\w+[ \\t\\r]*\\n\\s*)?(-{3,}[ \\t\\r]*\\n\\s*)?[ \\t]*[_*]*(🤖[ \\t]*)?generated (by|with) (\\[claude code\\]\\([^)\\n]*\\)|claude code)[_*.]*[ \\t\\r]*(\\s*\\nhttps://claude\\.ai/code/session_\\w+[ \\t\\r]*)?(?=\\n|$)"; ""; "i"))}' pr.json > clean.json
           if ! jq -e --slurpfile pr pr.json '.body == ($pr[0].body // "")' clean.json > /dev/null; then
             jq '{body}' clean.json | gh api -X PATCH "$PULL" --input - --silent
             echo "Footer removed."
