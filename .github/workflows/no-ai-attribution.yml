@@ -6,28 +6,35 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
 
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PULL: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}
     steps:
-      - name: Check PR title, description and commits
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TITLE: ${{ github.event.pull_request.title }}
-          BODY: ${{ github.event.pull_request.body }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
+      # The description is untrusted: it only moves between files as JSON, never through the shell.
+      # An edit made with this token starts no new run, so the check below reads the cleaned text.
+      - name: Remove the Claude Code footer from the description
         run: |
-          pattern='co-authored-by|generated with claude code|noreply@anthropic\.com'
+          gh api "$PULL" > pr.json
+          jq '{title, body: ((.body // "") | gsub("(^|\\n)([ \\t\\r]*\\n)*([ \\t]*-{3,}[ \\t\\r]*\\n([ \\t\\r]*\\n)*)?[ \\t]*[_*]*(🤖[ \\t]*)?generated (by|with) (\\[claude code\\]\\([^)\\n]*\\)|claude code)[_*.]*[ \\t\\r]*(?=\\n|$)"; ""; "i"))}' pr.json > clean.json
+          if ! jq -e --slurpfile pr pr.json '.body == ($pr[0].body // "")' clean.json > /dev/null; then
+            jq '{body}' clean.json | gh api -X PATCH "$PULL" --input - --silent
+            echo "Footer removed."
+          fi
+      - name: Check PR title, description and commits
+        run: |
+          pattern='co-authored-by|generated (with|by) \[?claude code|noreply@anthropic\.com'
           fail=0
-          if printf '%s\n%s\n' "$TITLE" "$BODY" | grep -qiE "$pattern"; then
+          if jq -r '.title, .body' clean.json | grep -qiE "$pattern"; then
             echo "::error::The PR title or description has an AI attribution line."
             fail=1
           fi
-          commits=$(gh api "repos/$REPO/pulls/$PR/commits?per_page=100" --jq '.[] | .commit.message, .commit.author.email, .commit.committer.email')
+          commits=$(gh api "$PULL/commits?per_page=100" --jq '.[] | .commit.message, .commit.author.email, .commit.committer.email')
           if printf '%s\n' "$commits" | grep -qiE "$pattern"; then
             echo "::error::A commit has an AI attribution line or an AI author. Squash merge would add a Co-authored-by trailer."
             fail=1
