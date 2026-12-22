@@ -1,4 +1,4 @@
-See [AGENTS.md](AGENTS.md) for the repo map, commands, and conventions.
+@AGENTS.md
 
 ## Agent skills
 
@@ -12,4 +12,4 @@ A triagem usa `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`
 
 ### Domain docs
 
-O projeto possui um único contexto de domínio, com glossário em `CONTEXT.md` e ADRs em `docs/decisions/`. Veja `docs/agents/domain.md`.
+O projeto possui um único contexto de domínio, com glossário em `GLOSSARY.md` e ADRs em `docs/decisions/`. Veja `docs/agents/domain.md`.

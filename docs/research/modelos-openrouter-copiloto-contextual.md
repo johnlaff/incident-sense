@@ -83,7 +83,7 @@ verificado 2026-07-13).
 
 ## Escopo, contratos e método
 
-O objeto avaliado é o copiloto definido em [`CONTEXT.md`](../../CONTEXT.md):
+O objeto avaliado é o copiloto definido em [`GLOSSARY.md`](../../GLOSSARY.md):
 read-only, limitado ao incidente em análise, ao histórico efêmero do mesmo
 incidente e aos incidentes históricos recuperados. O fluxo permanece fixo e
 não-agentic. Conhecimento geral pode explicar conceitos; diagnóstico, causa,

@@ -81,7 +81,7 @@ invariantes de segurança, linguagem ou evidência.
 ## Restrições e termos
 
 O harness avalia o **copiloto contextual de incidentes** descrito em
-[`CONTEXT.md`](../../CONTEXT.md), não um chatbot genérico:
+[`GLOSSARY.md`](../../GLOSSARY.md), não um chatbot genérico:
 
 - memória é efêmera e isolada pelo incidente em análise;
 - o workflow é limitado e não-agentic;

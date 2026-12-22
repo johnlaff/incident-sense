@@ -42,16 +42,16 @@ síntese e ciclo de vida que o domínio precisa controlar e validar explicitamen
 
 - A conversa permanece limitada ao incidente em análise, aos incidentes históricos
   recuperados e ao domínio de operações de incidentes. A Aurora não é um assistente
-  genérico nem um agente autônomo (`CONTEXT.md`).
+  genérico nem um agente autônomo (`GLOSSARY.md`).
 - Toda orientação operacional deve ser uma **sugestão fundamentada**: afirmações de
   diagnóstico e resolução precisam ser rastreáveis ao incidente em análise ou a
-  incidentes históricos citados (`CONTEXT.md`).
+  incidentes históricos citados (`GLOSSARY.md`).
 - O copiloto é read-only. Inserir texto na interface pode preparar um rascunho para
   revisão humana, mas a conversa não pode executar ações operacionais nem alterar o
-  incidente por conta própria (`CONTEXT.md`).
+  incidente por conta própria (`GLOSSARY.md`).
 - `PROCEDENTE` classifica uma falha técnica real, mesmo sem evidência histórica
   semelhante; ausência de base impede a sugestão fundamentada, não a classificação
-  (`CONTEXT.md`).
+  (`GLOSSARY.md`).
 
 ### Arquitetura já aceita
 
@@ -129,7 +129,7 @@ genérica de chat (`backend/src/incident_sense/rag/postfilter.py`). A classifica
 e o pós-filtro só aceitam JSON completo. Em erro de parsing, o pós-filtro mantém os
 candidatos; a classificação infere `PROCEDENTE` quando há sobreviventes e
 `IMPROCEDENTE` quando não há. Esse fallback contradiz a regra documentada pela
-própria função e pelo `CONTEXT.md`: a natureza do incidente independe da existência
+própria função e pelo `GLOSSARY.md`: a natureza do incidente independe da existência
 de casos semelhantes (`backend/src/incident_sense/rag/pipeline.py`). No workflow
 conversacional, falha persistente de schema na classificação termina o turno com
 erro seguro; ausência de hits nunca implica `IMPROCEDENTE`.
